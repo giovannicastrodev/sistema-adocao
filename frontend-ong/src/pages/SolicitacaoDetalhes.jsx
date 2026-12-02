@@ -20,7 +20,9 @@ import {
   FileSearch,
   AlertCircle,
   AlertTriangle,
-  MessageSquare
+  MessageSquare,
+  Phone,
+  Email
 } from 'lucide-react';
 
 export default function SolicitacaoDetalhes() {
@@ -133,6 +135,48 @@ export default function SolicitacaoDetalhes() {
               Solicitação submetida em{' '}
               <strong>{new Date(solicitacao.dataSolicitacao).toLocaleDateString('pt-BR')}</strong>
             </p>
+          </div>
+        </div>
+
+        {/* Contatos do Adotante */}
+        <div className="p-5 bg-emerald-50/40 space-y-3">
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            Contato do interessado
+          </span>
+
+          {/* WhatsApp */}
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <Phone className="w-5 h-5 text-emerald-700" />
+              <div>
+                <p className="text-xs text-slate-500">Telefone (WhatsApp)</p>
+                <p className="text-sm font-semibold text-slate-800">
+                  {solicitacao.usuarioTelefone}
+                </p>
+              </div>
+            </div>
+
+            {solicitacao.usuarioTelefone && (
+              <a
+                href={"https://wa.me/55" + solicitacao.usuarioTelefone.replace(/\D/g, '')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors"
+              >
+                Conversar
+              </a>
+            )}
+          </div>
+
+          {/* E-mail */}
+          <div className="flex items-center gap-3">
+            <Mail className="w-5 h-5 text-slate-500" />
+            <div>
+              <p className="text-xs text-slate-500">E-mail</p>
+              <p className="text-sm font-semibold text-slate-800">
+                {solicitacao.usuarioEmail || 'Não informado'}
+              </p>
+            </div>
           </div>
         </div>
 
