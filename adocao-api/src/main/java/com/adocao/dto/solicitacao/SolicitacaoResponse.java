@@ -16,7 +16,9 @@ public record SolicitacaoResponse(
         LocalDateTime dataSolicitacao,
         LocalDateTime dataAtualizacao,
         StatusSolicitacao status,
-        String observacao
+        String observacao,
+        String usuarioTelefone,
+        String usuarioEmail
 ) {
     public static SolicitacaoResponse fromEntity(SolicitacaoAdocao s) {
         return new SolicitacaoResponse(
@@ -30,7 +32,9 @@ public record SolicitacaoResponse(
                 s.getDataSolicitacao(),
                 s.getDataAtualizacao(),
                 s.getStatus(),
-                s.getObservacao()
+                s.getObservacao(),
+                s.getUsuario().getTelefone(),
+                s.getUsuario().getEmail()
         );
     }
 }
