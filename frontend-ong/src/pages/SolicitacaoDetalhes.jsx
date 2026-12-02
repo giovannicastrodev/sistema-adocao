@@ -22,7 +22,7 @@ import {
   AlertTriangle,
   MessageSquare,
   Phone,
-  Email
+  Mail
 } from 'lucide-react';
 
 export default function SolicitacaoDetalhes() {
